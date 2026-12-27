@@ -80,7 +80,7 @@ export class PayloadParser {
     }
 
     // 4. Crypto Addresses
-    if (lower.startsWith('bitcoin:') || lower.startsWith('ethereum:') || lower.startsWith('solana:') || /^0x[a-fA-F0-9]{40}$/.test(str)) {
+    if (lower.startsWith('bitcoin:') || lower.startsWith('ethereum:') || lower.startsWith('solana:') || lower.startsWith('nano:') || /^0x[a-fA-F0-9]{40}$/.test(str)) {
       return {
         type: 'CRYPTO',
         rawContent: str,

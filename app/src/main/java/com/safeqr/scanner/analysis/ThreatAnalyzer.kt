@@ -31,7 +31,7 @@ import okhttp3.Request
  * Orchestrates the full threat-analysis pipeline for scanned QR content.
  */
 object ThreatAnalyzerDefaults {
-    val TRANSACTION_SCHEMES = listOf("upi", "paytm", "gpay", "phonepe", "bitcoin", "ethereum")
+    val TRANSACTION_SCHEMES = listOf("upi", "paytm", "gpay", "phonepe", "bitcoin", "ethereum", "nano")
 
     val TRANSACTION_DOMAINS = listOf(
         "paypal.com", "venmo.com", "cash.app", "stripe.com",

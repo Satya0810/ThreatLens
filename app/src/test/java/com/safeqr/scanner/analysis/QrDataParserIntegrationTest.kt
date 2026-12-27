@@ -72,6 +72,16 @@ class QrDataParserIntegrationTest {
     }
 
     @Test
+    fun testNanoCryptoParsing() {
+        val payload = "nano:nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3?amount=1500000000000000000000000000000"
+        val parsed = QrDataParser.parse(payload)
+        assertEquals(QrDataType.CRYPTO, parsed.type)
+        assertEquals("Nano Wallet", parsed.title)
+        assertEquals("nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3", parsed.primaryText)
+        assertEquals("Amount: 1.5 XNO", parsed.secondaryText)
+    }
+
+    @Test
     fun testEventParsing() {
         val payload = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:Meeting\nDESCRIPTION:Important meeting\nDTSTART:20230101T120000Z\nDTEND:20230101T130000Z\nLOCATION:Office\nEND:VEVENT\nEND:VCALENDAR"
         val parsed = QrDataParser.parse(payload)
