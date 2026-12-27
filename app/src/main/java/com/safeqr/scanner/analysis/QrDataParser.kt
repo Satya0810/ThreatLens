@@ -335,7 +335,8 @@ object QrDataParser {
         // Check for Crypto
         if (content.startsWith("bitcoin:", ignoreCase = true) || 
             content.startsWith("ethereum:", ignoreCase = true) || 
-            content.startsWith("litecoin:", ignoreCase = true)) {
+            content.startsWith("litecoin:", ignoreCase = true) ||
+            content.startsWith("nano:", ignoreCase = true)) {
             
             val schemeEnd = content.indexOf(":")
             val coin = content.substring(0, schemeEnd).replaceFirstChar { it.uppercase() }
@@ -359,11 +360,14 @@ object QrDataParser {
             map["address"] = address
             amount?.let { map["amount"] = it }
             
+            // A nano: URI gives the amount in raw (1 XNO = 10^30 raw), so show it in XNO.
+            val shownAmount = if (coin == "Nano") amount?.let { nanoRawToXno(it) } else amount
+
             return ParsedQrData(
                 type = QrDataType.CRYPTO,
                 title = "$coin Wallet",
                 primaryText = address,
-                secondaryText = amount?.let { "Amount: $it" },
+                secondaryText = shownAmount?.let { "Amount: $it" },
                 rawData = content,
                 actionData = map
             )
@@ -487,5 +491,12 @@ object QrDataParser {
             }
         }
         return null
+    }
+
+    /** Converts a raw Nano amount (an integer string, 1 XNO = 10^30 raw) to "<n> XNO"; other text is returned as is. */
+    internal fun nanoRawToXno(raw: String): String {
+        if (raw.isEmpty() || !raw.all { it.isDigit() }) return raw
+        val xno = java.math.BigDecimal(java.math.BigInteger(raw), 30).stripTrailingZeros().toPlainString()
+        return "$xno XNO"
     }
 }
